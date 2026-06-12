@@ -1,0 +1,5 @@
+experiment,impute,encoding,scaling,feature_selection,LightGBM,LogReg,RandomForest,XGBoost
+Base,drop,label,none,False,0.7521,0.7368,0.7227,0.7167
+Exp-1,mean,onehot,standard,False,0.75,0.7442,0.7313,0.7259
+Exp-2,median,label,minmax,True,0.7313,0.7328,0.7368,0.7353
+Exp-3,most_frequent,onehot,robust,True,0.7111,0.7206,0.7442,0.7368

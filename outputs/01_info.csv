@@ -1,0 +1,10 @@
+,dtype,non_null,null_count,null_pct,unique
+Survived,int64,891,0,0.0,2
+Pclass,int64,891,0,0.0,3
+Sex,str,891,0,0.0,2
+Age,float64,714,177,19.87,88
+SibSp,int64,891,0,0.0,7
+Parch,int64,891,0,0.0,7
+Fare,float64,891,0,0.0,248
+Embarked,str,889,2,0.22,3
+Deck,category,203,688,77.22,7

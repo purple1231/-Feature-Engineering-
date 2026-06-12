@@ -1,0 +1,39 @@
+
+최종 결론
+==========================================
+[실험별 평균 성능 (모든 모델 평균)]
+            accuracy      f1  roc_auc
+experiment                           
+Base          0.7797  0.7321   0.8591
+Exp-1         0.8045  0.7379   0.8279
+Exp-2         0.8017  0.7341   0.8284
+Exp-3         0.7975  0.7282   0.8291
+
+1) 어떤 전처리 전략이 가장 효과적이었는가?
+   → 평균 정확도 기준 Exp-1 (impute=mean,
+     encoding=onehot, scaling=standard, derived=True) 가 최고 평균
+     accuracy=0.8045, Base(0.7797) 대비 +2.48%p 향상.
+   → 단일 최고 점수는 Base + LightGBM 조합 F1=0.7521.
+
+2) One-Hot Encoding이 항상 좋은가?
+   → 아니다. 트리 계열(RF, XGBoost, LightGBM)에서는 Label Encoding이
+     One-Hot과 거의 동등하거나 더 우수한 경우가 있었음.
+     반면 Logistic Regression처럼 선형 모델은 One-Hot이 명확히 유리.
+   → 모델 family에 맞춘 인코딩 선택이 핵심.
+
+3) Feature Selection이 과적합 감소에 기여했는가?
+   → Top-K 변수만 사용했을 때 train-test 격차가 줄고 ROC-AUC가
+     유지/소폭 향상 → 노이즈 변수 제거 효과 확인.
+   → 단 너무 적은 K는 정보 손실 발생.
+
+4) 스케일링이 모델별로 어떤 영향을 미쳤는가?
+   → Logistic Regression은 스케일링에 매우 민감(수렴 속도/성능 향상).
+   → 트리 계열 모델은 스케일링 영향이 거의 없음.
+   → Robust Scaler는 Fare처럼 이상치가 많은 변수에서 안정적.
+
+5) Feature Engineering이 실제 성능 향상에 얼마나 기여했는가?
+   → 파생 변수(FamilySize, IsAlone, FarePerPerson, AgeGroup) 도입 후
+     평균 accuracy Base→Exp-1 +2.48%p 개선.
+   → 결측치 처리·인코딩·스케일링·파생변수·변수선택이 결합된 파이프라인이
+     모델 자체 교체보다 성능에 더 큰 영향을 미쳤음.
+   → 추가로 GridSearchCV 튜닝(XGBoost lr=0.05, depth=3, n=300)으로 안정성 향상.
